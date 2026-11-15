@@ -108,10 +108,12 @@ what, so reviewers see the reasoning:
   relativeAgeTiny, so the two need to stay in step. Alternatives rejected: read
   the short form as written (says "3 d" and "Feb 28 apostrophe 25"); read the
   tooltip date (says more than the screen, including year and time).
-- Still to talk through before the pull request: emoji shortcodes in titles are
-  read as "colon wave colon" in the topic header row and list rows; and a pinned
-  topic's row reads its whole preview text, which is on the screen but long to
-  hear on every arrow press.
+- Emoji in titles: left as the page has it. Discourse puts the shortcode text
+  on its emoji images, so the label already says what the page says. Decided not
+  to add wording of our own.
+- Still to talk through before the pull request: a pinned topic's row reads its
+  whole preview text, which is on the screen but long to hear on every arrow
+  press.
 
 ### Phase 3: Iteration and Review
 
