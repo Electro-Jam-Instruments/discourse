@@ -97,9 +97,26 @@ nothing that worked before is lost.
    - Ask Meta whether they would rather review it as one pull request or split.
    - Which kind of setting (an upcoming change, or a per-member option with a
      database change) is also asked on Meta, and this piece waits on the answer.
-   - Open question for Brett: why behind a setting at all? The reasons for it,
-     and the case for making it the default, are discussed in the session of
-     2026-11-15. Decide before the Meta post.
+   - The setting is a member preference (a checkbox in Preferences, Interface),
+     with an admin default for new members and an admin master switch. This is
+     what the fork already has, and it needs a database migration, which we ask
+     Meta about.
+   - Why we say an admin may turn it on by default, and why it is opt-in for now
+     (decided 2026-11-15): it changes how Tab works for everyone who uses the
+     keyboard, so a member chooses it until Discourse is comfortable making it
+     the default. We say so plainly in the Meta post and the pull request, and
+     ask them to graduate it to on by default once testers confirm.
+   - Explain the model, because people will ask why Tab no longer visits every
+     link: Tab moves between the major controls on the page (header, filters,
+     the list, the sidebar), and the arrow keys move between the items inside
+     one of them. The list is one place to arrive at, not forty links to
+     step through. This sentence goes first in both descriptions.
+   - Possible sub-option to design, shown only when the feature is on: let Tab,
+     as well as the arrows, step through the content inside the current row, and
+     only inside that row, so a member who prefers Tab can reach the title,
+     category and tags that way. Up and Down still move between rows. Open
+     detail: what Tab does after the last item in the row (leave the list, or
+     go to the next row). It would be a follow-up, not part of piece 2.
 3. **Polish, after piece 2.** Focus lands on the first row on load and after a
    keyboard filter pick, and focus returns to the right row after Back. Each
    makes the feature nicer but is not needed for it to work.
