@@ -87,6 +87,32 @@ rebuilt on upstream's code fresh from `upstream/main`, not copied from our branc
 - Known gap: the first j after arrowing used to select instead of move; fixed
   by the selection sync, but upstream's own first-press behaviour is unchanged.
 
+### Notes to carry into the pull request descriptions
+
+Accessible names for rows (topic list, topic header, posts). Say why, not only
+what, so reviewers see the reasoning:
+
+- Principle: a row's spoken label should say what the page shows, in the same
+  order, in words. It should not use hidden tooltip text, and it should not rely
+  on a live-region announcement. Focus already lands on the row (j and k focus
+  it), so an accessible name is read on every route to the row: j and k, arrows,
+  Tab, and going back. Announcements would be missed when moving quickly, would
+  double up with the name, and do not reach braille. This answers the open Meta
+  thread asking for announcements when moving through the list with j and k.
+- Activity: the label used the hover tooltip (bumpedAtTitle), which for a topic
+  with replies is two lines, "Created: ..." and "Latest: ...". So a row could
+  read "last activity Created: Feb 28, 2026 6:52 pm". The column itself shows
+  only "3d" or "Feb 28". The fix, spokenAge in lib/keyboard-navigation-utils,
+  follows the page's rules for when to show a relative time or a date and says
+  each in words ("3 days ago", "February 28", "April 2025"). It mirrors
+  relativeAgeTiny, so the two need to stay in step. Alternatives rejected: read
+  the short form as written (says "3 d" and "Feb 28 apostrophe 25"); read the
+  tooltip date (says more than the screen, including year and time).
+- Still to talk through before the pull request: emoji shortcodes in titles are
+  read as "colon wave colon" in the topic header row and list rows; and a pinned
+  topic's row reads its whole preview text, which is on the screen but long to
+  hear on every arrow press.
+
 ### Phase 3: Iteration and Review
 
 For each PR:
