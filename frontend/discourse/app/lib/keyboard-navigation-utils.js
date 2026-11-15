@@ -1,3 +1,5 @@
+import { i18n } from "discourse-i18n";
+
 /**
  * Shared utilities for keyboard navigation patterns.
  *
@@ -171,4 +173,63 @@ export function syncShortcutSelection(row) {
     }
   });
   row.classList.add("selected");
+}
+
+/**
+ * Says when something happened the way the page shows it, in words.
+ *
+ * A topic row shows its activity as a short form: "5m", "3h", "3d" for recent
+ * activity and a date such as "Feb 28" once it is older. Read out as written,
+ * those are "5 m", "3 d" and "Feb 28 apostrophe 25". The row's spoken label is
+ * meant to match what is on the screen, so this follows the same rules for when
+ * to show a relative time or a date and says each one in full: "3 days ago",
+ * "February 28", "April 2025".
+ *
+ * The page's own tooltip is not used for this. For a topic with replies it holds
+ * both the created and the latest date, so reading it gave "last activity
+ * Created: ...", which is wrong for the last activity and says more than the
+ * screen does.
+ *
+ * The thresholds mirror `relativeAgeTiny` in `discourse/lib/formatter`. Keep
+ * them in step with it.
+ *
+ * @param {Date|null|undefined} date - When it happened
+ * @param {object} [options]
+ * @param {number} [options.relativeDateDuration] - The `relative_date_duration`
+ *   site setting: how many days show as relative before a date is shown
+ * @returns {string} The time in words, or an empty string without a date
+ */
+export function spokenAge(date, { relativeDateDuration } = {}) {
+  if (!date) {
+    return "";
+  }
+
+  const minutes = Math.max(1, Math.round(Math.abs(new Date() - date) / 60000));
+  const ago = (unit, count) => i18n(`dates.medium_with_ago.${unit}`, { count });
+  // The page's own date pattern, with the month written out in full.
+  const spoken = (key) =>
+    moment(date).format(i18n(key).replace(/M{3}(?!M)/, "MMMM"));
+  const sameYear = date.getFullYear() === new Date().getFullYear();
+  const dateText = () =>
+    sameYear ? spoken("dates.tiny.date_month") : spoken("dates.tiny.date_year");
+
+  if (minutes <= 44) {
+    return ago("x_minutes", minutes);
+  }
+  if (minutes <= 89) {
+    return ago("x_hours", 1);
+  }
+  if (minutes <= 1409) {
+    return ago("x_hours", Math.round(minutes / 60));
+  }
+  if (relativeDateDuration === 0 && minutes <= 525599) {
+    return dateText();
+  }
+  if (minutes <= 2519) {
+    return ago("x_days", 1);
+  }
+  if (minutes <= (relativeDateDuration || 14) * 1440) {
+    return ago("x_days", Math.round(minutes / 1440));
+  }
+  return dateText();
 }

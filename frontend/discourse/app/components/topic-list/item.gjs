@@ -19,6 +19,7 @@ import {
   removeValueFromArray,
 } from "discourse/lib/array-tools";
 import { wantsNewWindow } from "discourse/lib/intercept-click";
+import { spokenAge } from "discourse/lib/keyboard-navigation-utils";
 import {
   applyBehaviorTransformer,
   applyValueTransformer,
@@ -214,7 +215,14 @@ export default class Item extends Component {
 
     // Last activity (use relative time)
     if (topic.bumpedAt) {
-      parts.push(i18n("sr_activity", { time: topic.bumpedAtTitle }));
+      // What the activity column shows, in words, not its tooltip text.
+      parts.push(
+        i18n("sr_activity", {
+          time: spokenAge(topic.bumpedAt, {
+            relativeDateDuration: this.siteSettings.relative_date_duration,
+          }),
+        })
+      );
     }
 
     return parts.join(", ");
