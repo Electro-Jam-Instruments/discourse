@@ -148,8 +148,11 @@ Meta questions about the setting and the engine, then piece 2, then piece 3.
 Accessible names for rows (topic list, topic header, posts). Say why, not only
 what, so reviewers see the reasoning:
 
-- Principle: a row's spoken label should say what the page shows, in the same
-  order, in words. It should not use hidden tooltip text, and it should not rely
+- Principle: a row's spoken label should say what the page shows, in words.
+  One deliberate exception to the page's order: whether the topic is new, or has
+  unread posts, comes first. A sighted reader sees that at a glance, from the bold
+  title and the mark beside it, so hearing it first is the spoken equivalent, and
+  lets a listener decide whether to dig in (Brett, 2026-11-15). It should not use hidden tooltip text, and it should not rely
   on a live-region announcement. Focus already lands on the row (j and k focus
   it), so an accessible name is read on every route to the row: j and k, arrows,
   Tab, and going back. Announcements would be missed when moving quickly, would
