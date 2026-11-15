@@ -54,8 +54,8 @@ the first of these, bundle 3, not after it:
 3. **The top of every page.** Nav bar tabs, the breadcrumb toolbar, the New
    Topic and dismiss toolbar, the New list All/Topics/Replies tab group,
    dropdown menus, and focus landing in the list after a filter is chosen.
-4. **Find and open a topic.** Topic list grid, header row, empty states,
-   focus on the first unread, and focus restored on browser back.
+4. **Find and open a topic.** The topic list, sent in three pieces. See
+   "The topic list, in three pieces" below.
 5. **Browse categories.** Category grid, its empty state, and the latest
    topics list on that page. Reuses bundle 4's grid code.
 6. **Read a topic.** Post stream grid, topic header row, action toolbar, and
@@ -67,6 +67,45 @@ the first of these, bundle 3, not after it:
 
 Order: 1 and 2, then 3 with the setting, then 4, 5, 6, 7. Each bundle is
 rebuilt on upstream's code fresh from `upstream/main`, not copied from our branch.
+The topic list (4) goes first, ahead of the nav bar bundle, because it has an
+open Meta thread we can help close. The setting is then agreed as part of 4,
+piece 2, and bundle 3 reuses it.
+
+#### The topic list, in three pieces (agreed 2026-11-15)
+
+Each piece is complete on its own: a reader can use it start to finish and
+nothing that worked before is lost.
+
+1. **Give each topic row a spoken name.** No setting and no new keys.
+   - Contains: the row's accessible name (new or unread, title, status,
+     category, tags, posters, replies, views, activity), including the activity
+     wording fix. Decide the pinned preview here.
+   - Why first and alone: j and k already focus rows, so NVDA reads the name
+     straight away and stops saying only "Row 1". It answers the open Meta
+     thread asking for announcements. Smallest and lowest risk.
+2. **Keyboard navigation for the topic list, as one opt-in feature.**
+   - Contains: the setting (whether it starts off or on is still to be decided,
+     see the open question below); the grid role; one Tab stop;
+     Up, Down, Home, End and the Page keys; Left and Right to reach the links
+     inside a row; and j and k sharing the selected row with the arrows so o, l
+     and the other row shortcuts act on the row you are on. Built on
+     `d-roving-focus`, using nested groups because the list is a table.
+   - Why one piece: the single Tab stop takes the links inside a row out of the
+     Tab order, and Left and Right are how a keyboard user reaches them. Without
+     them a user would lose the category, tag and poster links. Sent as separate
+     commits, one step each, so it stays reviewable.
+   - Ask Meta whether they would rather review it as one pull request or split.
+   - Which kind of setting (an upcoming change, or a per-member option with a
+     database change) is also asked on Meta, and this piece waits on the answer.
+   - Open question for Brett: why behind a setting at all? The reasons for it,
+     and the case for making it the default, are discussed in the session of
+     2026-11-15. Decide before the Meta post.
+3. **Polish, after piece 2.** Focus lands on the first row on load and after a
+   keyboard filter pick, and focus returns to the right row after Back. Each
+   makes the feature nicer but is not needed for it to work.
+
+Sequence: piece 1, then a reply on the open Meta thread pointing to it, then the
+Meta questions about the setting and the engine, then piece 2, then piece 3.
 
 #### Where our branch stands against these bundles (2026-11-08)
 
@@ -146,7 +185,9 @@ Each PR should reference:
 - Bundle 1, focus ring: pending
 - Bundle 2, announcements: pending
 - Bundle 3, top of every page, with the opt-in setting: pending
-- Bundle 4, topic list: pending
+- Bundle 4, topic list piece 1, spoken row names: pending
+- Bundle 4, topic list piece 2, opt-in keyboard navigation: pending
+- Bundle 4, topic list piece 3, focus on load and after Back: pending
 - Bundle 5, categories: pending
 - Bundle 6, reading a topic: pending
 - Bundle 7, site chrome: pending
