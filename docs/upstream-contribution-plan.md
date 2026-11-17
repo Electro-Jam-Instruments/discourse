@@ -124,6 +124,11 @@ nothing that worked before is lost.
 Sequence: piece 1, then a reply on the open Meta thread pointing to it, then the
 Meta questions about the setting and the engine, then piece 2, then piece 3.
 
+Decided 2026-11-17 (Brett): after piece 1 (spoken row names, open as discourse/discourse#46384),
+the next two pull requests are, in order, alert banners that announce (the shared
+banner, login errors, site notices) and the keyboard focus ring in dark mode. Both
+block real use today, so they go before the Meta questions and piece 2.
+
 #### Where our branch stands against these bundles (2026-11-08)
 
 - Done and tested on staging: focus ring rule; New list tab group; toolbars and
