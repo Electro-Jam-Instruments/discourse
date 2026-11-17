@@ -179,6 +179,34 @@ what, so reviewers see the reasoning:
   whole preview text, which is on the screen but long to hear on every arrow
   press.
 
+### Meta topic to start AFTER the alert banner pull request is approved
+
+Brett decided (2026-11-17) to wait. The banner pull request is the baseline, and a
+discussion about moving about 70 hand-written banners onto the shared component only
+makes sense once they have accepted that first change. Posting before then gives
+reviewers a roadmap to argue about instead of three behaviours to judge.
+
+Draft, in the voice of the pull requests, one link only (a new account is limited):
+
+Title: A common alert banner, so errors and notices are announced
+
+Screen readers are not told when most alert banners appear. There are about 70 alert banners across about 50 files, and only two files give them a role. `d-flash-message` is the one shared banner: login, signup and every modal use it. I opened <the pull request> to make it announce errors as an alert and everything else as a status, and to announce site notices.
+
+That leaves the hand-written banners. I would like to move them onto `d-flash-message`, a few pull requests at a time, so one component decides the role and a new banner gets it without anyone remembering. Two options, and what each means:
+
+Option A (what I would like to do)
+- today about 50 files each write their own banner, and two set a role
+- after moving them, one component decides the role
+- the component needs a way to hold content such as links and buttons
+- several pull requests, each touching many files
+
+Option B
+- each file gets one attribute
+- smaller per file, but the markup stays duplicated about seventy times
+- the next banner someone writes is silent again unless they remember the role
+
+Is Option A welcome? If so I would start with the modals, then the list and discovery pages, then admin, and decide alert or status case by case, saying why in each pull request.
+
 ### Phase 3: Iteration and Review
 
 For each PR:
