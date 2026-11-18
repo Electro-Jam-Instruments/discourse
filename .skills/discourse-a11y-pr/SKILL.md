@@ -21,8 +21,19 @@ after. Before showing anything, check:
 3. Could someone who reads only the title tell who is affected and what they miss?
 
 If not, rewrite it. Do not name the component, the role or the mechanism in the
-title. Example: "Tell screen reader users about failures such as a failed login",
-not "Announce errors in flash messages".
+title.
+
+**The title is the impact stated as a fact, in Brett's words.** Form: "Screen reader
+users are not told about <what>, such as <plain example>".
+
+- Yes: "A11Y: Screen reader users are not told about failures, such as a failed login"
+- No: "A11Y: Tell screen reader users about failures..." (the fix, not the impact)
+- No: "A11Y: Announce errors in flash messages as they appear" (the feature)
+
+This departs from Discourse's imperative-mood title guideline on purpose. It was
+Brett's decision (2026-11-18). Do not override it with the guideline, and do not
+override it with the Lexical rule to name the behaviour. If a rulebook seems to
+conflict, ask him; never resolve it silently.
 
 This sits on top of `discourse-pr` (Discourse's commit rules). Where they differ,
 this skill wins for the description: Brett chose his own fuller style on
@@ -113,10 +124,8 @@ truth: critical information appears and they are not told.
 
 - Discourse format: `A11Y: <imperative, sentence case>`, no trailing period, one
   line, no commit body. The commit subject equals the pull request title.
-- The title states the user impact: who is now told or able to do what. Lead with
-  the user ("Tell screen reader users...", "Let keyboard users..."), then the
-  concrete example in plain words. No component names, roles or mechanism words.
-  Discourse's format still applies: `A11Y:` then an imperative, sentence case.
+- The title is the user impact stated as a fact, in the form above, after the
+  `A11Y:` prefix, one line, no trailing period. The commit subject equals the title.
 
 ## Rule 5: comments in code
 
