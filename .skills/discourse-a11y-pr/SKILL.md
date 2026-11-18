@@ -12,12 +12,12 @@ comes last.
 ## THE USER IMPACT COMES FIRST, EVERYWHERE
 
 This is the most important rule to Brett. The first thing anyone reads, in the
-**title**, the **commit**, the **first line of the Why**, and every reply, is the
+**title**, the **commit**, the **opening scene of the Why**, and every reply, is the
 user impact: **who is not told or cannot do what, today.** The fix and the code come
 after. Before showing anything, check:
 
 1. Does the title say what screen reader users are not told or cannot do?
-2. Does the first line of the Why say the same, plainly?
+2. Does the Why open on the concrete scene, without repeating the title's words?
 3. Could someone who reads only the title tell who is affected and what they miss?
 
 If not, rewrite it. Do not name the component, the role or the mechanism in the
@@ -57,10 +57,12 @@ cannot see the screen: people with low vision use screen readers too. Do not wri
 sighted versus blind contrast. Say what appears on the screen and what a screen
 reader user is told.
 
-Open Why with one plain sentence about the user impact, before any mechanism:
+The title carries the impact sentence. **The Why must not repeat the title's words.**
+It opens straight into the concrete scene that shows the impact, before any
+mechanism:
 
-> Right now, screen reader users are not told about major failing events, such
-> as an incorrect password.
+> When someone signs in with the wrong password, an error appears under the form. A
+> screen reader user hears nothing. The page changed and they were not told.
 
 Then, in this order:
 
