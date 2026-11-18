@@ -9,6 +9,21 @@ Brett's way of writing these. The point of every pull request is **what a screen
 reader user cannot do or is not told today, and what changes for them**. The code
 comes last.
 
+## THE USER IMPACT COMES FIRST, EVERYWHERE
+
+This is the most important rule to Brett. The first thing anyone reads, in the
+**title**, the **commit**, the **first line of the Why**, and every reply, is the
+user impact: **who is not told or cannot do what, today.** The fix and the code come
+after. Before showing anything, check:
+
+1. Does the title say what screen reader users are not told or cannot do?
+2. Does the first line of the Why say the same, plainly?
+3. Could someone who reads only the title tell who is affected and what they miss?
+
+If not, rewrite it. Do not name the component, the role or the mechanism in the
+title. Example: "Tell screen reader users about failures such as a failed login",
+not "Announce errors in flash messages".
+
 This sits on top of `discourse-pr` (Discourse's commit rules). Where they differ,
 this skill wins for the description: Brett chose his own fuller style on
 2026-11-17 over Discourse's two-sentence "Previously... This change..." form.
@@ -98,8 +113,10 @@ truth: critical information appears and they are not told.
 
 - Discourse format: `A11Y: <imperative, sentence case>`, no trailing period, one
   line, no commit body. The commit subject equals the pull request title.
-- Name the specific new behaviour, not the audience. "Announce errors in flash
-  messages as they appear", not "Announce errors to screen readers".
+- The title states the user impact: who is now told or able to do what. Lead with
+  the user ("Tell screen reader users...", "Let keyboard users..."), then the
+  concrete example in plain words. No component names, roles or mechanism words.
+  Discourse's format still applies: `A11Y:` then an imperative, sentence case.
 
 ## Rule 5: comments in code
 
