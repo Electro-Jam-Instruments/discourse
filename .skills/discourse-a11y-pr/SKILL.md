@@ -38,7 +38,7 @@ Then, in this order:
    banner; nothing is spoken").
 2. **What they wrongly conclude, if anything.** "A blind user presses X and hears
    nothing. Their reasonable conclusion is Y, because nothing told them
-   otherwise." Say it as a fact about the user, not a guess.
+   otherwise." Say it as a fact about the user, not a guess, in the third person.
 3. **What the workaround costs today.** "I have to tab back to the form and read
    around it, every time."
 4. **What the fix gives them.** Immediate, without leaving what they are doing.
@@ -69,7 +69,11 @@ truth: critical information appears and they are not told.
 
 ## Rule 3: voice
 
-- First person singular. "I", never "we" or "our".
+- The impact is told in the third person, as in the Lexical pull request: "a blind
+  user presses space and hears nothing", "their reasonable conclusion is", "they have
+  to tab back". Not "I hear nothing". The Why is about the user, not about Brett.
+- "I" is for what the contributor did or chose: "I pulled the thresholds into one
+  function", "I have not touched those here". Never "we" or "our".
 - Plain and concrete. Spell out anything invisible. No filler.
 - Modality neutral: "screen reader", not "by ear". Braille users read it too.
   Say "should work in braille" until it is confirmed.
