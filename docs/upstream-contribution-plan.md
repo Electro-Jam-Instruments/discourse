@@ -155,7 +155,7 @@ what, so reviewers see the reasoning:
 
 - Principle: a row's spoken label should say what the page shows, in words.
   One deliberate exception to the page's order: whether the topic is new, or has
-  unread posts, comes first. A sighted reader sees that at a glance, from the bold
+  unread posts, comes first. Someone reading the screen sees that at a glance, from the bold
   title and the mark beside it, so hearing it first is the spoken equivalent, and
   lets a listener decide whether to dig in (Brett, 2026-11-15). It should not use hidden tooltip text, and it should not rely
   on a live-region announcement. Focus already lands on the row (j and k focus

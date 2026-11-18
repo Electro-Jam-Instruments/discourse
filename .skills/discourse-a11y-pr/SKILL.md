@@ -26,6 +26,11 @@ this skill wins for the description: Brett chose his own fuller style on
 
 ## Rule 1: impact first, in plain words
 
+Say **screen reader user**. Never "blind user", and never assume the person is blind or
+cannot see the screen: people with low vision use screen readers too. Do not write a
+sighted versus blind contrast. Say what appears on the screen and what a screen
+reader user is told.
+
 Open Why with one plain sentence about the user impact, before any mechanism:
 
 > Right now, screen reader users are not told about major failing events, such
@@ -33,10 +38,10 @@ Open Why with one plain sentence about the user impact, before any mechanism:
 
 Then, in this order:
 
-1. **The experience.** What a sighted user sees. What a screen reader user gets
+1. **The experience.** What appears on the screen. What a screen reader user gets
    instead. Name the mechanism exactly ("the wrong password produces an error
    banner; nothing is spoken").
-2. **What they wrongly conclude, if anything.** "A blind user presses X and hears
+2. **What they wrongly conclude, if anything.** "A screen reader user presses X and hears
    nothing. Their reasonable conclusion is Y, because nothing told them
    otherwise." Say it as a fact about the user, not a guess, in the third person.
 3. **What the workaround costs today.** "I have to tab back to the form and read
@@ -69,8 +74,8 @@ truth: critical information appears and they are not told.
 
 ## Rule 3: voice
 
-- The impact is told in the third person, as in the Lexical pull request: "a blind
-  user presses space and hears nothing", "their reasonable conclusion is", "they have
+- The impact is told in the third person, as in the Lexical pull request: "a screen
+  reader user presses space and hears nothing", "their reasonable conclusion is", "they have
   to tab back". Not "I hear nothing". The Why is about the user, not about Brett.
 - "I" is for what the contributor did or chose: "I pulled the thresholds into one
   function", "I have not touched those here". Never "we" or "our".
