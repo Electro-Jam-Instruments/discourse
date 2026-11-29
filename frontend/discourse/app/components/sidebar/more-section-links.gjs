@@ -51,9 +51,15 @@ export default class SidebarMoreSectionLinks extends Component {
     }
   }
 
-  /** The menu takes its name from the control that opens it. */
+  /**
+   * The menu is named after the section whose links it holds, because the
+   * control that opens it says only "More".
+   */
   get menuLabel() {
-    return this.args.triggerText ?? i18n("sidebar.more");
+    const section = this.args.sectionText;
+    return section
+      ? i18n("sidebar.more_links_for_section", { section })
+      : i18n("sidebar.more_links");
   }
 
   @cached
