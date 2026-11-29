@@ -10,6 +10,7 @@ import DMenu from "discourse/float-kit/components/d-menu";
 import { findActiveLink } from "discourse/lib/sidebar/active-link";
 import DDropdownMenu from "discourse/ui-kit/d-dropdown-menu";
 import dRovingFocus from "discourse/ui-kit/modifiers/d-roving-focus";
+import { i18n } from "discourse-i18n";
 import MoreSectionLink from "./more-section-link.gjs";
 import MoreSectionTrigger from "./more-section-trigger.gjs";
 import SectionLinkButton from "./section-link-button.gjs";
@@ -48,6 +49,11 @@ export default class SidebarMoreSectionLinks extends Component {
     } else {
       return this.args.secondarySectionLinks;
     }
+  }
+
+  /** The menu takes its name from the control that opens it. */
+  get menuLabel() {
+    return this.args.triggerText ?? i18n("sidebar.more");
   }
 
   @cached
@@ -98,6 +104,7 @@ export default class SidebarMoreSectionLinks extends Component {
     <li class="sidebar-section-link-wrapper" role="none">
       <DMenu
         @autofocus={{true}}
+        @contentRole="none"
         @identifier={{if @identifier @identifier "sidebar-more-section"}}
         @modalForMobile={{true}}
         @placement="bottom"
@@ -107,6 +114,7 @@ export default class SidebarMoreSectionLinks extends Component {
 
         <:content as |menu|>
           <DDropdownMenu
+            aria-label={{this.menuLabel}}
             role="menu"
             {{dRovingFocus
               entryFocus="first"
