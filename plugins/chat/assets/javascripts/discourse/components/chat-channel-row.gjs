@@ -226,6 +226,9 @@ export default class ChatChannelRow extends Component {
         ? "chat-direct-message-channel-menu"
         : "chat-channel-menu",
       component: ChatChannelSidebarContextMenu,
+      // The panel holds only the menu itself, so the float does not
+      // announce itself as a dialog around it.
+      contentRole: "none",
       modalForMobile: true,
       data: { channel: this.args.channel },
     });

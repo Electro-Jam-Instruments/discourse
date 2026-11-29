@@ -6611,6 +6611,9 @@ en:
           unselected: "Unselected"
 
       sections:
+        more_options:
+          title: "%{section} options"
+          title_without_section: "Section options"
         custom:
           add: "Add custom section"
           edit: "Edit custom section"
