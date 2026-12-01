@@ -28,6 +28,31 @@ This document tracks pending accessibility improvements for Discourse.
 
 ## Task List
 
+### Email login page has no heading, and its error is silent
+**Status:** Not started (found 2026-11-29)
+**Priority:** Medium
+**Where:** `frontend/discourse/app/templates/email-login.gjs`, the page at
+`/session/email-login/<token>`
+
+**Problem 1 - no heading.** Measured on staging in the error state: the page has
+zero headings and no `h1`. In the success state its only heading is an `h2`
+("Continue to <site>"), so there is still no `h1`. A screen reader user who
+navigates by heading finds nothing, on a page whose whole job is one decision.
+
+**Problem 2 - the error is silent.** When the link has expired the page renders
+`<div class="error-info">` with no role and no live region: "Oops! The link you
+used no longer works." Nothing is focused on load, so a keyboard user tabs
+straight to two links, "Log In" and "request a link", with no idea why the page
+changed. The same defect class as the flash banners in PR 46427.
+
+**Also seen:** the lock image is correctly `alt=""`, so it is decorative; the
+`<form>` has no accessible name.
+
+**Suggested fix:** make the confirm title an `h1`; give the error state a heading
+too, so the page always has one; announce the error through the `a11y` service
+rather than adding another live region.
+
+
 ### 1. Sidebar Navigation - Tree Pattern
 **Status:** Completed (2026-01-11)
 **Priority:** High

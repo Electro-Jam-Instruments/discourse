@@ -144,6 +144,10 @@ gh issue edit 28 --repo Electro-Jam-Instruments/discourse --title "[Needs Testin
 
 For accessibility implementation details, see @docs/accessibility/00-index.md
 
+Before writing or reviewing any menu, tree, grid or toolbar, read
+@docs/accessibility/17-widget-rules.md. It holds the rules for roles, names, keys and
+focus, and every one of them is a mistake we made first.
+
 This includes:
 - Keyboard navigation patterns (toolbar, grid)
 - WAI-ARIA roles and labels

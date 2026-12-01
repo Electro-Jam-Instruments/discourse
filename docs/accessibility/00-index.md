@@ -26,6 +26,7 @@ This folder contains documentation for accessibility improvements to Discourse, 
 | [14-timeline-slider-risk-assessment.md](14-timeline-slider-risk-assessment.md) | Timeline slider risk assessment (Decision: Remove from keyboard nav) |
 | [15-sidebar-action-buttons.md](15-sidebar-action-buttons.md) | **PLANNING** - Sidebar action button arrow key navigation |
 | [16-post-content-link-navigation.md](16-post-content-link-navigation.md) | **PLANNING** - Arrow key navigation between links within post content |
+| [17-widget-rules.md](17-widget-rules.md) | **Rules** - roles, names, keys and focus for menus, trees, grids and toolbars |
 
 ## Implementation Overview
 
