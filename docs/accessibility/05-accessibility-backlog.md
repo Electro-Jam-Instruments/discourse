@@ -28,6 +28,23 @@ This document tracks pending accessibility improvements for Discourse.
 
 ## Task List
 
+### Fixed tab positions outside the login page
+**Status:** Not started (found 2026-12-01)
+**Priority:** Low
+**Where:** `group-manage-email-settings.gjs` (tabindex 1, 13, 15),
+`group-smtp-email-settings.gjs` (7), the setup wizard fields
+(`static/wizard/components/fields/dropdown.gjs` and `text.gjs`, 9), and
+`plugins/discourse-assign/.../assignment.gjs` (1).
+
+**Problem.** Positive `tabindex` values force their own Tab order ahead of
+the rest of the page, the same fault fixed on the login page in PR 47176.
+Anything without a position, including the skip link and the header, falls
+behind them.
+
+**Suggested fix:** remove the positive values and let the order of the page
+decide; measure the Tab order before and after on staging.
+
+
 ### Email login page has no heading, and its error is silent
 **Status:** Not started (found 2026-11-29)
 **Priority:** Medium
