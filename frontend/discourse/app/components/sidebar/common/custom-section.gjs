@@ -152,6 +152,7 @@ export default class SidebarCustomSection extends Component {
             @moreButtonIcon={{this.section.moreSectionButtonIcon}}
             @moreButtonText={{this.section.moreSectionButtonText}}
             @sectionLinks={{this.section.moreLinks}}
+            @sectionText={{this.section.decoratedTitle}}
             @toggleNavigationMenu={{@toggleNavigationMenu}}
           />
         {{/if}}

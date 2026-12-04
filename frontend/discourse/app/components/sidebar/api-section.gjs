@@ -59,6 +59,7 @@ export default class SidebarApiSection extends Component {
                 @identifier={{concat "sidebar-more-" @section.sectionKey}}
                 @scrollActiveLinkIntoView={{@scrollActiveLinkIntoView}}
                 @sectionLinks={{this.moreLinks}}
+                @sectionText={{@section.text}}
                 @toggleNavigationMenu={{@toggleNavigationMenu}}
                 @triggerPrefixType={{@section.moreLinksTriggerPrefixType}}
                 @triggerPrefixValue={{@section.moreLinksTriggerPrefixValue}}
@@ -148,6 +149,7 @@ export default class SidebarApiSection extends Component {
                 @identifier={{concat "sidebar-more-" @section.sectionKey}}
                 @scrollActiveLinkIntoView={{@scrollActiveLinkIntoView}}
                 @sectionLinks={{this.moreLinks}}
+                @sectionText={{@section.text}}
                 @toggleNavigationMenu={{@toggleNavigationMenu}}
                 @triggerPrefixType={{@section.moreLinksTriggerPrefixType}}
                 @triggerPrefixValue={{@section.moreLinksTriggerPrefixValue}}

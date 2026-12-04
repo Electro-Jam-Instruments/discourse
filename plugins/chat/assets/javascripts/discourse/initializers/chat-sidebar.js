@@ -268,6 +268,7 @@ function channelListOptionsAction(section, menuService) {
   return {
     id: "channelListOptions",
     title: i18n("chat.channel_list.options.title"),
+    ariaHasPopup: "menu",
     action: (event) => {
       menuService.show(event.currentTarget, {
         component: ChatChannelListSidebarMenu,
@@ -490,6 +491,11 @@ export default {
                     ? "chat-direct-message-channel-menu"
                     : "chat-channel-menu",
                   component: ChatChannelSidebarContextMenu,
+                  // The panel holds only the menu itself, so the float does not
+                  // announce itself as a dialog around it.
+                  contentRole: "none",
+                  // Opening it from the keyboard should land in it.
+                  autofocus: true,
                   placement: "right",
                   data: { channel: this.channel },
                   onClose: onMenuClose,
@@ -710,6 +716,11 @@ export default {
                   this.menuService.show(event.target, {
                     identifier: "chat-channel-menu",
                     component: ChatChannelSidebarContextMenu,
+                    // The panel holds only the menu itself, so the float does not
+                    // announce itself as a dialog around it.
+                    contentRole: "none",
+                    // Opening it from the keyboard should land in it.
+                    autofocus: true,
                     placement: "right",
                     data: { channel: this.channel },
                     onClose: onMenuClose,
@@ -1001,6 +1012,11 @@ export default {
                   this.menuService.show(event.target, {
                     identifier: "chat-direct-message-channel-menu",
                     component: ChatChannelSidebarContextMenu,
+                    // The panel holds only the menu itself, so the float does not
+                    // announce itself as a dialog around it.
+                    contentRole: "none",
+                    // Opening it from the keyboard should land in it.
+                    autofocus: true,
                     placement: "right",
                     data: { channel: this.channel },
                     onClose: onMenuClose,
