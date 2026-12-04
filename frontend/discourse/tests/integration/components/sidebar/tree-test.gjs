@@ -15,6 +15,20 @@ function link(name, text) {
   })();
 }
 
+/** A link with a "⋮" that opens its menu, as chat channels have. */
+function linkWithMenu(name, text, onOpen) {
+  return new (class extends BaseCustomSidebarSectionLink {
+    name = name;
+    text = text;
+    title = text;
+    href = `#${name}`;
+    hoverType = "icon";
+    hoverValue = "ellipsis-vertical";
+    hoverTitle = `${text} options`;
+    hoverAction = onOpen;
+  })();
+}
+
 function section({ name, text, links, items, collapsedByDefault = false }) {
   return class extends BaseCustomSidebarSection {
     name = name;
@@ -238,5 +252,45 @@ module("Integration | Component | Sidebar | Tree", function (hooks) {
     assert
       .dom(itemNamed("Guides"))
       .isFocused("the second press goes up to the parent section");
+  });
+
+  test("a row whose menu button opens a menu says it has a menu", async function (assert) {
+    configurePanel(this.owner, [
+      section({
+        name: "channels",
+        text: "Channels",
+        links: [
+          linkWithMenu("general", "General", () => {}),
+          link("staff", "Staff"),
+        ],
+      }),
+    ]);
+    await render(tree);
+
+    assert.dom(itemNamed("General")).hasAttribute("aria-haspopup", "menu");
+    assert
+      .dom(itemNamed("Staff"))
+      .doesNotHaveAttribute(
+        "aria-haspopup",
+        "a row without a menu says nothing"
+      );
+  });
+
+  test("the context menu key opens the row's menu", async function (assert) {
+    let opened = 0;
+    configurePanel(this.owner, [
+      section({
+        name: "channels",
+        text: "Channels",
+        links: [linkWithMenu("general", "General", () => opened++)],
+      }),
+    ]);
+    await render(tree);
+
+    const general = itemNamed("General");
+    await focus(general);
+    await triggerKeyEvent(general, "keydown", "ContextMenu");
+
+    assert.strictEqual(opened, 1, "the row's menu button was pressed");
   });
 });

@@ -15,6 +15,8 @@ const HEADER_ACTIONS =
   ".sidebar-section-header-button, .sidebar-section-header-dropdown";
 const HOVER_BUTTON = ".sidebar-section-hover-button";
 const NESTED_ACTIONS = `${HOVER_BUTTON}, ${HEADER_ACTIONS}`;
+// Only buttons that say they open a menu are opened by the context menu key.
+const MENU_TRIGGER = '[aria-haspopup="menu"]';
 
 /**
  * The sidebar as one tree: a single Tab stop, Up and Down between items, Right
@@ -39,10 +41,12 @@ export default class SidebarTree extends Component {
   watch(element) {
     this.#element = element;
     this.#removeNestedTabStops();
+    this.#markMenus();
     this.currentPage = this.#currentPageKey();
 
     this.#observer = new MutationObserver(() => {
       this.#removeNestedTabStops();
+      this.#markMenus();
       this.revision++;
       this.currentPage = this.#currentPageKey();
     });
@@ -165,9 +169,7 @@ export default class SidebarTree extends Component {
   // the menu closes, focus returns to the row rather than to that button.
   #openMenu(target, event) {
     const item = target.closest(ITEM);
-    const button = item?.matches(HEADER)
-      ? item.closest(HEADER_ROW)?.querySelector(HEADER_ACTIONS)
-      : item?.querySelector(HOVER_BUTTON);
+    const button = item && this.#menuTrigger(item);
     if (!button) {
       return;
     }
@@ -184,6 +186,26 @@ export default class SidebarTree extends Component {
     });
 
     button.click();
+  }
+
+  // The button that opens a row's menu: its "⋮", or for a section header the
+  // header's own menu button.
+  #menuTrigger(item) {
+    const scope = item.matches(HEADER) ? item.closest(HEADER_ROW) : item;
+    return scope?.querySelector(
+      `:is(${HOVER_BUTTON}, ${HEADER_ACTIONS})${MENU_TRIGGER}`
+    );
+  }
+
+  // A row with a menu says so, so the context menu key is discoverable.
+  #markMenus() {
+    this.#element?.querySelectorAll(ITEM).forEach((item) => {
+      if (this.#menuTrigger(item)) {
+        item.setAttribute("aria-haspopup", "menu");
+      } else {
+        item.removeAttribute("aria-haspopup");
+      }
+    });
   }
 
   // A header's own buttons sit beside its tree item, so the engine does not
