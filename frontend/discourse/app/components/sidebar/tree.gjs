@@ -31,6 +31,7 @@ export default class SidebarTree extends Component {
   @tracked currentPage = null;
 
   #observer = null;
+  #menuKeyDown = false;
   #api = null;
   #element = null;
 
@@ -114,8 +115,29 @@ export default class SidebarTree extends Component {
   }
 
   @action
+  endMenuKey() {
+    this.#menuKeyDown = false;
+  }
+
+  @action
+  suppressNativeMenu(event) {
+    // The browser's own menu follows the key; the row's menu replaces it.
+    if (this.#menuKeyDown) {
+      event.preventDefault();
+    }
+  }
+
+  @action
   handleKey(event) {
     const target = event.target;
+
+    if (
+      event.key === "ContextMenu" ||
+      (event.shiftKey && event.key === "F10")
+    ) {
+      this.#openMenu(target, event);
+      return;
+    }
     const headerAction = target.closest(HEADER_ACTIONS);
 
     if (headerAction && !headerAction.closest(ITEM)) {
@@ -137,6 +159,31 @@ export default class SidebarTree extends Component {
         event.preventDefault();
       }
     }
+  }
+
+  // The context menu key opens the row's own menu, from its "⋮" button. When
+  // the menu closes, focus returns to the row rather than to that button.
+  #openMenu(target, event) {
+    const item = target.closest(ITEM);
+    const button = item?.matches(HEADER)
+      ? item.closest(HEADER_ROW)?.querySelector(HEADER_ACTIONS)
+      : item?.querySelector(HOVER_BUTTON);
+    if (!button) {
+      return;
+    }
+
+    event.preventDefault();
+    this.#menuKeyDown = true;
+
+    const backToRow = () => item.isConnected && item.focus();
+    const forget = () => button.removeEventListener("focus", backToRow);
+    button.addEventListener("focus", backToRow, { once: true });
+    document.addEventListener("pointerdown", forget, {
+      capture: true,
+      once: true,
+    });
+
+    button.click();
   }
 
   // A header's own buttons sit beside its tree item, so the engine does not
@@ -227,7 +274,9 @@ export default class SidebarTree extends Component {
       ...attributes
       {{didInsert this.watch}}
       {{willDestroy this.unwatch}}
+      {{on "contextmenu" this.suppressNativeMenu}}
       {{on "keydown" this.handleKey}}
+      {{on "keyup" this.endMenuKey}}
       {{dRovingFocus
         entryFocus="selected-or-first"
         itemSelector=ITEM
