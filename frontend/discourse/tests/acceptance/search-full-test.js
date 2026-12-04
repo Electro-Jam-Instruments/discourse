@@ -153,6 +153,18 @@ acceptance("Search - Full Page", function (needs) {
     );
   });
 
+  test("a search opened with results starts on the first result", async function (assert) {
+    await visit("/search?q=consectetur");
+
+    const first = document.querySelector(".search-results .fps-result");
+    assert.strictEqual(
+      document.activeElement,
+      first,
+      "focus is on the first result"
+    );
+    assert.dom(first).hasClass("selected", "the first result is selected");
+  });
+
   test("unknown search types fall back to post results", async function (assert) {
     await visit("/search?q=consectetur&search_type=unavailable_type");
 
