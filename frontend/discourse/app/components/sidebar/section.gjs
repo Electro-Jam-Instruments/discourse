@@ -399,6 +399,7 @@ export default class SidebarSection extends Component {
             {{#if this.showInlineHeaderActions}}
               {{#each @headerActions key="@index" as |headerAction|}}
                 <button
+                  aria-haspopup={{headerAction.ariaHasPopup}}
                   aria-label={{headerAction.title}}
                   class="sidebar-section-header-button btn-icon btn-flat"
                   data-sidebar-action-id={{headerAction.id}}
@@ -414,6 +415,7 @@ export default class SidebarSection extends Component {
 
             {{#if this.isMultipleHeaderActions}}
               <DMenu
+                aria-haspopup="menu"
                 class="sidebar-section-header-dropdown btn-flat"
                 @autofocus={{true}}
                 @contentRole="none"

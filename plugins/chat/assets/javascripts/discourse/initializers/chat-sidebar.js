@@ -268,6 +268,7 @@ function channelListOptionsAction(section, menuService) {
   return {
     id: "channelListOptions",
     title: i18n("chat.channel_list.options.title"),
+    ariaHasPopup: "menu",
     action: (event) => {
       menuService.show(event.currentTarget, {
         component: ChatChannelListSidebarMenu,
