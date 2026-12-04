@@ -332,6 +332,7 @@ export default class SectionLink extends Component {
             {{#if this.shouldRenderHoverAction}}
               <span class="sidebar-section-link-hover">
                 <button
+                  aria-haspopup="menu"
                   aria-label={{@hoverTitle}}
                   class="sidebar-section-hover-button btn-flat"
                   title={{@hoverTitle}}
@@ -403,6 +404,7 @@ export default class SectionLink extends Component {
             {{#if this.shouldRenderHoverAction}}
               <span class="sidebar-section-link-hover">
                 <button
+                  aria-haspopup="menu"
                   aria-label={{@hoverTitle}}
                   class="sidebar-section-hover-button btn-flat"
                   title={{@hoverTitle}}
