@@ -26,6 +26,51 @@ This document tracks pending accessibility improvements for Discourse.
 
 ---
 
+## Upstream status (2026-12-04)
+
+What is sent to discourse/discourse, and what is left. 24 pull requests are open,
+and all of them were checked together on one staging build on 2026-12-04.
+
+### Next up
+- **Empty list is not announced.** After a filter is chosen and the list is
+  empty, focus stays on the filter but nothing says the list is empty. Small,
+  and Brett wants it closed soon.
+- **Context menu key in the sidebar.** Opens a row's menu from the keyboard.
+  The follow-up to the menus pull request (#47108).
+
+### Waiting on reviewers
+- **j, k, the arrows, and the starting point on every other list:**
+  notifications, a user's activity and messages, the users directory, groups,
+  tags, badges, the review queue, the admin users list, and the categories on
+  the categories page. #47294 asks whether they want all of these, and as one
+  pull request or one for each list.
+- **The topic list as one Tab stop, with Left and Right inside a row.** Built on
+  the fork as the topic list grid. Held for the Meta discussion. Without Left
+  and Right, the links inside a row cannot leave the Tab order.
+- **The Meta post** summarising every open pull request, once Brett has tried
+  them all together on staging.
+- **The other alert banners** (about 70) that are not announced. Raise on Meta
+  once the alert banner pull request (#46427) is accepted.
+
+### On hold (Brett, 2026-12-04)
+- **Toolbars in more places:** the post action buttons, the topic footer buttons,
+  the header icons, the sign-in buttons, and each sidebar section's buttons.
+  Built on the fork.
+
+### Not built yet
+- **Reading a topic:** the fork's post stream keyboard work. Up and Down move
+  between posts, Left and Right move between a post's parts (author, content,
+  actions), with a way into the post's text. It covers the topic page, not the
+  topic lists.
+- **Search results:** focus does not start on the first result, because the
+  results arrive after the page opens. It needs to hook into the search page's
+  own loading, not a timer.
+- **A visible focus ring on a focused topic row.** The only marker is
+  Discourse's thin blue selected bar.
+- **Back from places other than topic lists:** search, notifications and
+  profiles. Not checked yet.
+- **A keyboard way to reorder the sidebar,** which today is drag-and-drop only.
+
 ## Task List
 
 ### Fixed tab positions outside the login page
