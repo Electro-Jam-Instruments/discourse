@@ -79,6 +79,14 @@ export default class SidebarSection extends Component {
     }
   }
 
+  /** The menu is named after the section it belongs to. */
+  get headerActionsLabel() {
+    const section = this.args.headerLinkText;
+    return section
+      ? i18n("sidebar.sections.more_options.title", { section })
+      : i18n("sidebar.sections.more_options.title_without_section");
+  }
+
   get sidebarSectionContentId() {
     return getSidebarSectionContentId(this.args.sectionName);
   }
@@ -403,6 +411,7 @@ export default class SidebarSection extends Component {
             {{#if this.showInlineHeaderActions}}
               {{#each @headerActions key="@index" as |headerAction|}}
                 <button
+                  aria-haspopup={{headerAction.ariaHasPopup}}
                   aria-label={{headerAction.title}}
                   class="sidebar-section-header-button btn-icon btn-flat"
                   data-sidebar-action-id={{headerAction.id}}
@@ -419,19 +428,27 @@ export default class SidebarSection extends Component {
 
             {{#if this.isMultipleHeaderActions}}
               <DMenu
+                aria-haspopup="menu"
                 class="sidebar-section-header-dropdown btn-flat"
+                @autofocus={{true}}
+                @contentRole="none"
                 @icon="ellipsis-vertical"
                 @identifier="sidebar-section-header-dropdown-menu"
                 @onRegisterApi={{this.onRegisterApi}}
-                @title={{i18n "more_options"}}
+                @title={{this.headerActionsLabel}}
               >
                 <:content>
-                  <DDropdownMenu as |dropdown|>
+                  <DDropdownMenu
+                    aria-label={{this.headerActionsLabel}}
+                    role="menu"
+                    as |dropdown|
+                  >
                     {{#each @headerActions as |headerAction|}}
-                      <dropdown.item>
+                      <dropdown.item role="none">
                         <DButton
                           class="btn-transparent sidebar-section-header-dropdown__item"
                           data-menu-option-id={{headerAction.id}}
+                          role="menuitem"
                           @action={{fn
                             this.handleHeaderActionClick
                             headerAction.action
@@ -451,6 +468,7 @@ export default class SidebarSection extends Component {
           <ul
             class="sidebar-section-content"
             id={{this.sidebarSectionContentId}}
+            role="group"
           >
             {{yield (hash linkDropIndex=this.linkDropIndex)}}
           </ul>
