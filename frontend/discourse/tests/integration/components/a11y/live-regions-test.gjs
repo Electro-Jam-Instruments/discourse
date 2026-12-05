@@ -2,9 +2,8 @@ import Component from "@glimmer/component";
 import { getOwner } from "@ember/owner";
 import { next, run } from "@ember/runloop";
 import { service } from "@ember/service";
-import { find, render, settled, waitUntil } from "@ember/test-helpers";
+import { find, render, settled } from "@ember/test-helpers";
 import { module, test } from "qunit";
-import sinon from "sinon";
 import A11yLiveRegions from "discourse/components/a11y/live-regions";
 import { disableClearA11yAnnouncementsInTests } from "discourse/services/a11y";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
@@ -56,20 +55,21 @@ module("Integration | Component | A11y | LiveRegions", function (hooks) {
       .dom("#a11y-announcements-assertive")
       .exists("assertive announcements element exists");
 
-    for (const [selector, live, role] of [
-      ["#a11y-announcements-polite", "polite", "status"],
-      ["#a11y-announcements-assertive", "assertive", "alert"],
-    ]) {
-      assert
-        .dom(selector)
-        .doesNotHaveAttribute("aria-live", "the wrapper is not a live region");
-      assert
-        .dom(`${selector} > *`)
-        .exists({ count: 1 })
-        .hasAttribute("role", role)
-        .hasAttribute("aria-live", live)
-        .hasAttribute("aria-atomic", "true");
-    }
+    assert.dom("#a11y-announcements-polite").hasAttribute("role", "status");
+    assert
+      .dom("#a11y-announcements-polite")
+      .hasAttribute("aria-live", "polite");
+    assert
+      .dom("#a11y-announcements-polite")
+      .hasAttribute("aria-atomic", "true");
+
+    assert.dom("#a11y-announcements-assertive").hasAttribute("role", "alert");
+    assert
+      .dom("#a11y-announcements-assertive")
+      .hasAttribute("aria-live", "assertive");
+    assert
+      .dom("#a11y-announcements-assertive")
+      .hasAttribute("aria-atomic", "true");
   });
 
   test("displays assertive messages", async function (assert) {
@@ -184,162 +184,118 @@ module("Integration | Component | A11y | LiveRegions", function (hooks) {
       );
   });
 
-  // VoiceOver remembers the last text each live element said and stays silent when the same text
-  // comes back, even after the element was emptied in between. So every announcement goes into a
-  // new element. That element has to be in the page before its text arrives, because text that
-  // arrives with the element is not reliably read. An idle element holds nothing at all: an idle
-  // character is read aloud ("space") whenever a message clears.
+  // The reason the regions idle on a non-breaking space instead of on nothing. Blanking and
+  // rewriting is enough for the DOM to record a change, but not for VoiceOver to speak one: it
+  // compares what the region ends up saying with what it said before, and an empty middle state
+  // leaves those identical. Idling on a character makes the middle state a real text — so a
+  // reader who keeps typing a query that keeps matching nothing is told each time.
   //
-  // "Nothing" is measured with the template's own newlines and indentation removed, but not a
-  // non-breaking space, since that is the character a reader can hear.
-  const spoken = (text) => text.replace(/[\t\n\r ]+/g, "");
-
-  /**
-   * Records each live element added to a region with the text it held when it arrived.
-   */
-  function watchNewElements(selector) {
-    const region = find(selector);
-    const added = [];
-    const observer = new MutationObserver((records) => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (node.nodeType === Node.ELEMENT_NODE) {
-            added.push({ element: node, text: spoken(node.textContent) });
-          }
-        }
-      }
-    });
-
-    observer.observe(region, { childList: true });
-    observers.push(observer);
-
-    return added;
-  }
-
+  // The measure is "not whitespace-only", never "not empty". A region's text always carries the
+  // template's own newlines and indentation, so an emptiness check passes whatever the component
+  // renders — the first draft of this test did exactly that, and stayed green against a build
+  // with no idle character at all. Ordinary whitespace collapses to nothing for a reader; a
+  // non-breaking space is what survives, which is the whole reason it is the character chosen.
   REGIONS.forEach(({ type, selector }) => {
-    test(`an idle ${type} region holds nothing a reader could hear`, async function (assert) {
+    test(`the ${type} region never falls silent, so an identical repeat is a change`, async function (assert) {
       disableClearA11yAnnouncementsInTests();
       await render(<template><A11yLiveRegions /></template>);
 
-      assert.strictEqual(spoken(find(selector).textContent), "", "at rest");
+      const spoken = (text) => text.replace(/[\t\n\r ]+/g, "");
+      const element = find(selector);
+      assert.notStrictEqual(
+        spoken(element.textContent),
+        "",
+        "a region with nothing to say still holds something a reader can notice leaving"
+      );
 
       const a11y = getOwner(this).lookup("service:a11y");
+      const seen = [];
+      const observer = new MutationObserver(() =>
+        seen.push(element.textContent)
+      );
+      observer.observe(element, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+      observers.push(observer);
+
       a11y.announce("no results", type);
       await settled();
-      a11y.announce("", type);
+      a11y.announce("no results", type);
       await settled();
 
-      assert.strictEqual(
-        spoken(find(selector).textContent),
-        "",
-        "and once a message clears"
+      assert.true(
+        seen.every((text) => spoken(text) !== ""),
+        "and never falls silent on its way between two identical messages"
       );
-    });
-
-    test(`every ${type} announcement lands in a new element that arrived empty`, async function (assert) {
-      disableClearA11yAnnouncementsInTests();
-      await render(<template><A11yLiveRegions /></template>);
-
-      const added = watchNewElements(selector);
-      const a11y = getOwner(this).lookup("service:a11y");
-      const steps = [
-        ["no results", "a first message"],
-        ["no results", "an identical repeat"],
-        ["1 result", "a different message"],
-        ["", null],
-        ["1 result", "a repeat after the region cleared"],
-      ];
-
-      for (const [message, label] of steps) {
-        const before = added.length;
-        a11y.announce(message, type);
-        await settled();
-
-        if (!label) {
-          continue;
-        }
-
-        assert.strictEqual(
-          added.length,
-          before + 1,
-          `${label} gets a new element`
-        );
-        const { element, text } = added.at(-1);
-        assert.strictEqual(text, "", `${label}: the element arrives empty`);
-        assert
-          .dom(element)
-          .hasText(message, `${label}: and then holds the message`);
-        assert
-          .dom(`${selector} > *`)
-          .exists({ count: 1 }, `${label}: and replaces the previous element`);
-      }
+      assert.true(
+        seen.filter((text) => text.includes("no results")).length > 1,
+        "so the second one is a text change rather than a rewrite of what was already there"
+      );
     });
   });
 
-  test("a message superseded in the same turn never reaches the region", async function (assert) {
+  test("a repeat already in flight is never spoken once a newer announcement arrives", async function (assert) {
     disableClearA11yAnnouncementsInTests();
     await render(<template><A11yLiveRegions /></template>);
 
     const a11y = getOwner(this).lookup("service:a11y");
+
     a11y.announce("1 result", "polite");
     await settled();
 
     const mutations = watchTextMutations("#a11y-announcements-polite");
 
+    // Advance one tick so the repeat has cleared the region but has not restored it yet.
+    // A newer announcement arriving in that window has to win outright: asserting only the
+    // final text would miss the region speaking the stale message on the way there.
+    // Asserted as the absence of the message rather than as an empty region: a cleared region
+    // idles on a non-breaking space rather than on nothing — see `A11yLiveRegions`.
+    a11y.announce("1 result", "polite");
+    await new Promise((resolve) => next(resolve));
+    assert
+      .dom("#a11y-announcements-polite")
+      .doesNotIncludeText(
+        "1 result",
+        "the repeat clears the region before restoring it"
+      );
+
     a11y.announce("2 results", "polite");
-    a11y.announce("3 results", "polite");
     await settled();
 
     assert.false(
-      mutations.texts.includes("2 results"),
-      "the superseded message is never written"
+      mutations.texts.includes("1 result"),
+      "the superseded message is never put back into the region"
     );
     assert
       .dom("#a11y-announcements-polite")
       .hasText(
-        "3 results",
+        "2 results",
         "the newest announcement is what the region ends on"
       );
   });
 
-  // A run-loop timer fires late whenever the page is busy, and Backburner then runs every timer
-  // that is due in one go, in deadline order. A message written a moment before the previous
-  // message's clear falls due is followed straight away by that clear. The clock is moved instead
-  // of waited on, which Backburner reads through `Date.now`.
-  test("a clear that falls due together with a newer write leaves that write alone", async function (assert) {
-    await render(<template><A11yLiveRegions /></template>);
-    const a11y = getOwner(this).lookup("service:a11y");
-
-    a11y.announce("1 result", "polite");
-    await new Promise((resolve) => next(resolve));
-
-    a11y.announce("2 results", "polite");
-    sinon.stub(Date, "now").returns(Date.now() + 15);
-    try {
-      await waitUntil(() => a11y.liveRegionWriteCount("polite") === 2);
-      assert.strictEqual(
-        a11y.politeMessage,
-        "2 results",
-        "the earlier message's clear does not erase the newer one"
-      );
-    } finally {
-      Date.now.restore();
-    }
-    await settled();
-  });
-
-  test("an announcement still pending at teardown is dropped", async function (assert) {
+  test("a pending repeat does not write to a destroyed service", async function (assert) {
     disableClearA11yAnnouncementsInTests();
 
     const a11y = getOwner(this).lookup("service:a11y");
+
     a11y.announce("1 result", "polite");
+    await settled();
+
+    // Advance a single tick so the repeat has blanked the region and scheduled its
+    // restore, but the restore has not run yet.
+    a11y.announce("1 result", "polite");
+    await new Promise((resolve) => next(resolve));
+
     run(() => a11y.destroy());
     await settled();
 
     assert.strictEqual(
       a11y.politeMessage,
       undefined,
-      "teardown keeps the pending write from landing"
+      "teardown cancels the pending restore instead of letting it write and re-arm a timer"
     );
   });
 });
