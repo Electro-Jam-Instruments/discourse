@@ -165,6 +165,29 @@ acceptance("Search - Full Page", function (needs) {
     assert.dom(first).hasClass("selected", "the first result is selected");
   });
 
+  test("coming back to the results starts on the result that was opened", async function (assert) {
+    // Tests have no browser history, so coming back is a visit with the history
+    // store reporting a back navigation and the link that was left by.
+    const historyStore = this.owner.lookup("service:history-store");
+    Object.defineProperty(historyStore, "isPoppedState", {
+      configurable: true,
+      get: () => true,
+    });
+    await visit("/search?q=consectetur");
+    const second = document.querySelectorAll(".search-results .fps-result")[1];
+    const link = second.querySelector("a.search-link");
+    historyStore.set("lastHref", link.getAttribute("href"));
+
+    await visit("/");
+    await visit("/search?q=consectetur");
+
+    assert.strictEqual(
+      document.activeElement?.getAttribute("href"),
+      link.getAttribute("href"),
+      "focus is on the result that was opened, not the first"
+    );
+  });
+
   test("unknown search types fall back to post results", async function (assert) {
     await visit("/search?q=consectetur&search_type=unavailable_type");
 
