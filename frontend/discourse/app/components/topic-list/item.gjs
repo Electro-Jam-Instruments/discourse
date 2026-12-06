@@ -128,6 +128,17 @@ export default class Item extends Component {
 
     parts.push(topic.title);
 
+    // The topic's own words come before its status and numbers.
+    if (this.expandPinned && topic.hasExcerpt) {
+      const excerpt = new DOMParser()
+        .parseFromString(topic.excerpt, "text/html")
+        .body.textContent.replace(/\s+/g, " ")
+        .trim();
+      if (excerpt) {
+        parts.push(excerpt);
+      }
+    }
+
     if (topic.closed) {
       parts.push(row("closed"));
     }
@@ -181,16 +192,6 @@ export default class Item extends Component {
     }
     if (hasColumn("activity") && topic.bumpedAt) {
       parts.push(row("activity", { time: relativeAgeSpoken(topic.bumpedAt) }));
-    }
-
-    if (this.expandPinned && topic.hasExcerpt) {
-      const excerpt = new DOMParser()
-        .parseFromString(topic.excerpt, "text/html")
-        .body.textContent.replace(/\s+/g, " ")
-        .trim();
-      if (excerpt) {
-        parts.push(excerpt);
-      }
     }
 
     return parts.join(", ");
